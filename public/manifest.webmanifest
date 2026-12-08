@@ -1,0 +1,21 @@
+{
+  "name": "Dan Haza JAMB CBT",
+  "short_name": "Dan Haza CBT",
+  "description": "Nigerian UTME/JAMB Computer-Based Testing PWA with NIN/VIN verification, Access PINs, and strength/weakness analytics.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f2342",
+  "theme_color": "#0f2342",
+  "icons": [
+    {
+      "src": "/1000824650.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "/danhaza.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

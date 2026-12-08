@@ -1,0 +1,37 @@
+﻿Build a comprehensive, responsive Progressive Web App (PWA) named "Dan Haza JAMB CBT" for Nigerian UTME/JAMB Computer-Based Testing preparation, styled in a clean royal navy (#0f2342), royal blue (#1d4ed8), and warm gold (#eab308) theme with crisp cards, Lucide icons, and persistent local/database state.
+
+BRANDING, PWA & FOOTER ACKNOWLEDGEMENT:
+- Use the uploaded logo image ("1000824650.jpg", also referenced as "danhaza.jpg") as the application logo in the header, login/profile screens, PWA icons, and browser favicon (<link rel="icon" ...>).
+- Configure full PWA capabilities: dynamic Web App Manifest, Service Worker registration for offline/low-bandwidth resilience, live Online/Offline status badge, an "Install App" button (`beforeinstallprompt` + Android/iOS install guide), and IndexedDB + localStorage persistence so exams, profiles, and results survive offline use or page reloads.
+- Include a footer on all screens displaying: "Dan Haza JAMB CBT" and developer credit: "Developed by Hiak Technologies - 09153284938".
+
+NIN & VOTER'S CARD VERIFICATION + ACCESS PIN WORKFLOW:
+1. Student Profile Creation & Identity Verification (NIN / Voter's Card):
+  - During student registration and/or profile verification, require students to choose and enter either their **National Identification Number (NIN — 11 digits)** or **Voter's Card Number (VIN — 19 alphanumeric characters)**, along with Full Name, Email/Phone, Target Institution/Course, and optional passport photo upload.
+  - Perform instant format & checksum/validation checks on entry AND provide a structured verification workflow ("Verify NIN / Voter's Card") that checks against a configurable verification registry/API hook (or Admin-approved verification roster/mock verifier in offline/demo mode) and displays clear verification badges (`Verified`, `Pending Verification`, `Verification Failed / Flagged`), masking sensitive digits (e.g., `*******4512`) where appropriate while showing verification status.
+  - Also support an **Access PIN** issued by the Admin so verified students can activate/unlock practice exams cleanly.
+
+2. Subject Combination Selector:
+- Allow students to choose their JAMB subject combination: "Use of English" locked/required plus 3 elective subjects (e.g., Mathematics, Physics, Chemistry, Biology, Literature in English, Government, Economics, CRS/IRS, Commerce, Accounting, Geography). Prevent duplicate subjects and enforce selecting exactly 4 subjects total.
+
+STUDENT PORTAL & CBT EXAM ENGINE:
+- Student Dashboard: Shows candidate profile, NIN/Voter's Card verification status (with a quick prompt/modal to enter or re-verify if unverified), active Access PIN status, selected 4-subject combination (with option to update), overall UTME estimated score (scaled out of 400: 100 marks per subject), recent exam attempts, and a dedicated "Areas of Strength & Weakness" breakdown across subjects and topics.
+- Timed CBT Exam Interface:
+  - Supports taking a full 4-subject mock or single-subject practice session with a live countdown timer and auto-submit when time expires.
+  - Switchable subject tabs, single-question view with A/B/C/D options, clear selection, mark for review, previous/next buttons, and a color-coded Question Palette (answered, unanswered, marked for review) with live counts.
+  - Support keyboard shortcuts (A–D to select options, N/P for next/previous) and an optional scientific calculator toggle for quantitative subjects.
+  - Persist active exam answers and remaining time automatically in IndexedDB/localStorage so offline drops or accidental refreshes do not wipe progress.
+- Post-Exam Results & Strength/Weakness Analytics:
+  - Show subject-by-subject scores, total score out of 400, accuracy percentage, question-by-question review with correct answers and explanations, and clearly tag **Areas of Strength** and **Areas of Weakness** across subjects and topics.
+
+ADMIN DASHBOARD & MANAGEMENT:
+- Overview, Identity Verification & Student Progress Analytics:
+  - View registered students, their **NIN / Voter's Card numbers and verification status** (with ability for Admin to approve/verify, re-check, or flag records, or configure a live NIN/VIN verification API endpoint when online), Access PIN status, average scores, and cohort/per-student **Areas of Strength** and **Areas of Weakness**.
+- Access PIN Manager:
+  - Generate single or batch Access PINs (e.g., DH-XXXX-XXXX), assign or revoke PINs for specific students, set expiration/usage rules, and copy or print PINs cleanly.
+- Subject & Excel Question Bank Manager:
+  - Create new subjects and manage existing subjects/topics.
+  - Provide a downloadable Excel template (.xlsx) and bulk Excel file upload (.xlsx, .xls, .csv) using the `xlsx` library to import questions with columns: Serial Number / ID, Subject, Topic, Question, Option A, Option B, Option C, Option D, Correct Answer (A/B/C/D), and Explanation.
+  - Preview parsed rows before importing, show clear validation errors for malformed rows, and allow adding/editing/deleting individual questions.
+
+Include realistic pre-seeded sample subjects, JAMB practice questions across core subjects, sample Access PINs, and demo student profiles (including pre-verified NIN/Voter's Card test records) so the entire PWA works immediately out of the box.
