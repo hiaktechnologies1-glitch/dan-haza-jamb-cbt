@@ -1,4 +1,6 @@
-import React, { useEffect, useState } from "react";
+
+import { initStorageSync } from "./utils/storage";
+import { SyncStatusBadge } from "./components/SyncStatusBadge";
 import { GraduationCap, ShieldAlert } from "lucide-react";
 import {
   AccessPinRecord,
@@ -144,7 +146,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      <header className="bg-[#0f2342] text-white border-b-2 border-[#eab308] sticky top-0 z-30 shadow">
+      
+        <SyncStatusBadge />
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <BrandLogo size={42} />
