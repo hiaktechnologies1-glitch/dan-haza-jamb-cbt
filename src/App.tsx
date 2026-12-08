@@ -187,7 +187,7 @@ export default function App() {
             <PwaStatusBar />
           </div>
         </div>
-      </header>
+      </div>
 
       <main className="flex-1">
         {role === "student" ? (
