@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from "react";
 import {
+import { saveStudent, saveExamAttempt } from "../utils/storage";
+import React, { useEffect, useState } from "react";
   ShieldCheck,
   KeyRound,
   BookOpen,
@@ -132,7 +133,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       verificationSource: res.source,
     };
     onSaveStudent(updated);
-    setIdMsg(`${res.status} — ${res.source}`);
+    setIdMsg(`${res.status} Ã¢â‚¬â€ ${res.source}`);
     setVerifying(false);
   };
 
@@ -518,7 +519,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
               {/* Section Banner */}
               <div className="text-center border-b border-slate-100 pb-3">
                 <div className="text-[11px] font-extrabold tracking-widest uppercase text-[#1d4ed8]">
-                  SECTION A • {currentQ?.topic || "GENERAL"}
+                  SECTION A Ã¢â‚¬Â¢ {currentQ?.topic || "GENERAL"}
                 </div>
                 <div className="text-[11px] text-slate-400 mt-0.5">
                   Instruction: Read each question carefully before choosing your answer.
@@ -538,7 +539,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   </div>
 
                   <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-                    CHOOSE ONE ANSWER (KEYS A–D)
+                    CHOOSE ONE ANSWER (KEYS AÃ¢â‚¬â€œD)
                   </div>
 
                   <div className="space-y-2.5">
@@ -602,7 +603,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                       </button>
                     </div>
                     <span className="text-[11px] text-slate-400">
-                      Shortcuts: A–D answer • N next • P previous
+                      Shortcuts: AÃ¢â‚¬â€œD answer Ã¢â‚¬Â¢ N next Ã¢â‚¬Â¢ P previous
                     </span>
                   </div>
                 </div>
@@ -676,7 +677,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
               Estimated Score: <span className="text-[#1d4ed8]">{latestAttempt.totalEstimatedScore400}</span> / 400
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              Accuracy: <strong>{latestAttempt.accuracyPercent}%</strong> • Date: {latestAttempt.takenAt}
+              Accuracy: <strong>{latestAttempt.accuracyPercent}%</strong> Ã¢â‚¬Â¢ Date: {latestAttempt.takenAt}
             </p>
           </div>
           <button
@@ -704,7 +705,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
           <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
             <div className="flex items-center gap-2 font-bold text-emerald-900 mb-2">
               <TrendingUp className="w-4 h-4" />
-              Areas of Strength (≥ 70%)
+              Areas of Strength (Ã¢â€°Â¥ 70%)
             </div>
             {latestAttempt.topicBreakdown.filter((t) => t.accuracy >= 70).length === 0 ? (
               <p className="text-xs text-emerald-800">Complete more questions per topic to build strengths.</p>
@@ -758,10 +759,10 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                 <div key={q.id} className="p-3.5 rounded-lg border border-slate-200 space-y-1.5">
                   <div className="flex items-center justify-between text-xs font-bold">
                     <span className="text-[#1d4ed8]">
-                      #{idx + 1} • {q.subject} ({q.topic})
+                      #{idx + 1} Ã¢â‚¬Â¢ {q.subject} ({q.topic})
                     </span>
                     <span className={isRight ? "text-emerald-700" : "text-rose-700"}>
-                      {isRight ? "Correct" : `Your Answer: ${picked || "None"} • Correct: ${q.correctAnswer}`}
+                      {isRight ? "Correct" : `Your Answer: ${picked || "None"} Ã¢â‚¬Â¢ Correct: ${q.correctAnswer}`}
                     </span>
                   </div>
                   <div className="text-sm font-semibold text-slate-900">{q.question}</div>
@@ -952,7 +953,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                     : "bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-300 disabled:opacity-40"
                 }`}
               >
-                {subj} {active ? "✓" : ""}
+                {subj} {active ? "Ã¢Å“â€œ" : ""}
               </button>
             );
           })}
@@ -1024,7 +1025,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                 <div key={att.id} className="flex items-center justify-between p-3 rounded-lg bg-slate-50 border border-slate-200">
                   <div>
                     <div className="text-xs font-bold text-[#0f2342]">
-                      {att.mode === "full-mock" ? "Full 4-Subject Mock" : att.subjects[0]} • {att.takenAt}
+                      {att.mode === "full-mock" ? "Full 4-Subject Mock" : att.subjects[0]} Ã¢â‚¬Â¢ {att.takenAt}
                     </div>
                     <div className="text-xs text-slate-600">Accuracy: {att.accuracyPercent}%</div>
                   </div>

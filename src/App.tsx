@@ -1,5 +1,6 @@
+import { consumeAccessPin, saveQuestionsBulk, saveExamAttempt } from "./utils/storage";
 
-import { initStorageSync } from "./utils/storage";
+
 import { SyncStatusBadge } from "./components/SyncStatusBadge";
 import { GraduationCap, ShieldAlert } from "lucide-react";
 import {
@@ -11,7 +12,6 @@ import {
   StudentProfile,
   VerificationStatus,
 } from "./types/cbt";
-import { loadPersistedState, savePersistedState } from "./utils/storage";
 import { AppFooter, BrandLogo, PwaStatusBar } from "./components/BrandAndPwa";
 import { StudentPortal } from "./components/StudentPortal";
 import { AdminDashboard } from "./components/AdminDashboard";
