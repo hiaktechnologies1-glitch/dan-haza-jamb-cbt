@@ -1,8 +1,13 @@
-import { consumeAccessPin, saveQuestionsBulk, saveExamAttempt } from "./utils/storage";
-
-
+import React, { useEffect, useState } from "react";
+import {
+  consumeAccessPin,
+  loadPersistedState,
+  saveExamAttempt,
+  savePersistedState,
+  saveQuestionsBulk,
+} from "./utils/storage";
 import { SyncStatusBadge } from "./components/SyncStatusBadge";
-import { GraduationCap, ShieldAlert } from "lucide-react";
+import { GraduationCap, Lock, ShieldAlert } from "lucide-react";
 import {
   AccessPinRecord,
   ActiveExamSession,
@@ -16,15 +21,46 @@ import { AppFooter, BrandLogo, PwaStatusBar } from "./components/BrandAndPwa";
 import { StudentPortal } from "./components/StudentPortal";
 import { AdminDashboard } from "./components/AdminDashboard";
 
+const ADMIN_PASSCODE =
+  (import.meta.env?.VITE_ADMIN_PASSCODE as string | undefined) || "DANHAZA-ADMIN-2026";
+
+function isAdminRouteActive(): boolean {
+  if (typeof window === "undefined") return false;
+  const path = window.location.pathname.toLowerCase();
+  const hash = window.location.hash.toLowerCase();
+  const search = window.location.search.toLowerCase();
+  return (
+    path.startsWith("/admin") ||
+    hash.includes("admin") ||
+    search.includes("admin")
+  );
+}
+
 export default function App() {
   const [state, setState] = useState<AppState | null>(null);
-  const [role, setRole] = useState<"student" | "admin">("student");
+  const [isAdminView, setIsAdminView] = useState<boolean>(() => isAdminRouteActive());
+  const [adminUnlocked, setAdminUnlocked] = useState<boolean>(false);
+  const [passcodeInput, setPasscodeInput] = useState<string>("");
+  const [passcodeError, setPasscodeError] = useState<string>("");
+
+  const navigateToAdmin = (enableAdmin: boolean) => {
+    setIsAdminView(enableAdmin);
+    setPasscodeError("");
+    if (typeof window !== "undefined") {
+      window.history.pushState({}, "", enableAdmin ? "/admin" : "/");
+    }
+  };
 
   useEffect(() => {
     loadPersistedState().then(setState);
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
+    const handlePopState = () => {
+      setIsAdminView(isAdminRouteActive());
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
   const commitState = (updater: (prev: AppState) => AppState) => {
@@ -36,6 +72,17 @@ export default function App() {
     });
   };
 
+  const handleUnlockAdmin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (passcodeInput.trim() === ADMIN_PASSCODE) {
+      setAdminUnlocked(true);
+      setPasscodeError("");
+      setPasscodeInput("");
+    } else {
+      setPasscodeError("Invalid admin passcode. Please try again.");
+    }
+  };
+
   if (!state) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#0f2342] text-white font-semibold">
@@ -43,6 +90,7 @@ export default function App() {
       </div>
     );
   }
+
 
   const currentStudent =
     state.students.find((s) => s.id === state.currentStudentId) || state.students[0];
@@ -147,50 +195,63 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       
+              <header className="bg-[#0f2342] text-white border-b border-blue-900/50">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <SyncStatusBadge />
           <div className="flex items-center gap-3">
             <BrandLogo size={42} />
             <div>
               <h1 className="text-base sm:text-lg font-extrabold tracking-tight text-white">
-                Dan Haza JAMB CBT
+                {isAdminView ? "Dan Haza JAMB CBT â€” Admin Console" : "Dan Haza JAMB CBT"}
               </h1>
               <p className="text-[11px] text-amber-300 font-medium">
-                UTME Practice &amp; Analytics PWA
+                {isAdminView
+                  ? "Examination Administration, PINs & Question Bank"
+                  : "UTME Practice & Analytics PWA"}
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex rounded-lg bg-[#16325c] p-0.5 border border-blue-400/30">
+            <SyncStatusBadge />
+            {isAdminView ? (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => navigateToAdmin(false)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold bg-[#1d4ed8] text-white hover:bg-blue-600 cursor-pointer"
+                >
+                  <GraduationCap className="w-3.5 h-3.5" />
+                  Student View
+                </button>
+                {adminUnlocked && (
+                  <button
+                    type="button"
+                    onClick={() => setAdminUnlocked(false)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold bg-[#eab308] text-[#0f2342] hover:bg-amber-400 cursor-pointer"
+                  >
+                    <Lock className="w-3.5 h-3.5" />
+                    Lock Admin
+                  </button>
+                )}
+              </div>
+            ) : (
               <button
                 type="button"
-                onClick={() => setRole("student")}
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${
-                  role === "student" ? "bg-[#1d4ed8] text-white" : "text-blue-200 hover:text-white"
-                }`}
+                onClick={() => navigateToAdmin(true)}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold text-blue-200 hover:text-white border border-blue-400/25 cursor-pointer"
+                title="Open Admin Dashboard (/admin)"
               >
-                <GraduationCap className="w-3.5 h-3.5" />
-                Student Portal
+                <ShieldAlert className="w-3.5 h-3.5 text-amber-300" />
+                Admin
               </button>
-              <button
-                type="button"
-                onClick={() => setRole("admin")}
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${
-                  role === "admin" ? "bg-[#eab308] text-[#0f2342]" : "text-blue-200 hover:text-white"
-                }`}
-              >
-                <ShieldAlert className="w-3.5 h-3.5" />
-                Admin Dashboard
-              </button>
-            </div>
+            )}
             <PwaStatusBar />
           </div>
         </div>
-      </div>
+      </header>
 
       <main className="flex-1">
-        {role === "student" ? (
+        {!isAdminView ? (
           <StudentPortal
             student={currentStudent}
             allStudents={state.students}
@@ -204,7 +265,34 @@ export default function App() {
             onSaveStudent={handleSaveStudent}
             onUpdateActiveSession={handleUpdateActiveSession}
             onRecordAttempt={handleRecordAttempt}
-          />
+        ) : !adminUnlocked ? (
+          <div className="max-w-md mx-auto my-12 bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-4">
+            <div className="flex items-center gap-2 text-[#0f2342] font-bold text-base">
+              <Lock className="w-4 h-4 text-amber-500" />
+              Admin Dashboard Access
+            </div>
+            <p className="text-xs text-slate-600">
+              Enter the administrator passcode to manage PINs, question banks, and student attempts.
+            </p>
+            <form onSubmit={handleUnlockAdmin} className="space-y-3">
+              <input
+                type="password"
+                value={passcodeInput}
+                onChange={(e) => setPasscodeInput(e.target.value)}
+                placeholder="Enter admin passcode"
+                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+              />
+              {passcodeError && (
+                <p className="text-xs text-red-600 font-medium">{passcodeError}</p>
+              )}
+              <button
+                type="submit"
+                className="w-full py-2 px-4 rounded-lg text-xs font-bold bg-[#0f2342] text-white hover:bg-[#16325c] cursor-pointer"
+              >
+                Unlock Admin Dashboard
+              </button>
+            </form>
+          </div>
         ) : (
           <AdminDashboard
             students={state.students}
@@ -222,8 +310,14 @@ export default function App() {
             onImportQuestions={handleImportQuestions}
             onAddSingleQuestion={handleAddSingleQuestion}
             onDeleteQuestion={handleDeleteQuestion}
-          />
         )}
+            onAddPins={handleAddPins}
+            onTogglePinRevoke={handleTogglePinRevoke}
+            onAssignPinToStudent={handleAssignPinToStudent}
+            onAddSubject={handleAddSubject}
+            onImportQuestions={handleImportQuestions}
+            onAddSingleQuestion={handleAddSingleQuestion}
+            onDeleteQuestion={handleDeleteQuestion}
       </main>
 
       <AppFooter />
