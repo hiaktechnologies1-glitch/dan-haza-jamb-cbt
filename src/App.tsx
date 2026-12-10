@@ -91,7 +91,6 @@ export default function App() {
     );
   }
 
-
   const currentStudent =
     state.students.find((s) => s.id === state.currentStudentId) || state.students[0];
 
@@ -194,14 +193,13 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      
-              <header className="bg-[#0f2342] text-white border-b border-blue-900/50">
+      <header className="bg-[#0f2342] text-white border-b border-blue-900/50">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <BrandLogo size={42} />
             <div>
               <h1 className="text-base sm:text-lg font-extrabold tracking-tight text-white">
-                {isAdminView ? "Dan Haza JAMB CBT â€” Admin Console" : "Dan Haza JAMB CBT"}
+                {isAdminView ? "Dan Haza JAMB CBT - Admin Console" : "Dan Haza JAMB CBT"}
               </h1>
               <p className="text-[11px] text-amber-300 font-medium">
                 {isAdminView
@@ -265,6 +263,7 @@ export default function App() {
             onSaveStudent={handleSaveStudent}
             onUpdateActiveSession={handleUpdateActiveSession}
             onRecordAttempt={handleRecordAttempt}
+          />
         ) : !adminUnlocked ? (
           <div className="max-w-md mx-auto my-12 bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-4">
             <div className="flex items-center gap-2 text-[#0f2342] font-bold text-base">
@@ -310,14 +309,8 @@ export default function App() {
             onImportQuestions={handleImportQuestions}
             onAddSingleQuestion={handleAddSingleQuestion}
             onDeleteQuestion={handleDeleteQuestion}
+          />
         )}
-            onAddPins={handleAddPins}
-            onTogglePinRevoke={handleTogglePinRevoke}
-            onAssignPinToStudent={handleAssignPinToStudent}
-            onAddSubject={handleAddSubject}
-            onImportQuestions={handleImportQuestions}
-            onAddSingleQuestion={handleAddSingleQuestion}
-            onDeleteQuestion={handleDeleteQuestion}
       </main>
 
       <AppFooter />
