@@ -11,7 +11,6 @@ import {
   Printer,
   Check,
 } from "lucide-react";
-import { consumeAccessPin, saveQuestionsBulk } from "../utils/storage";
 import {
   AccessPinRecord,
   ExamAttempt,
@@ -257,7 +256,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         {st.verificationStatus}
                       </span>
                     </td>
-                    <td className="p-2.5 font-mono">{st.accessPin || "Ã¢â‚¬â€"}</td>
+                    <td className="p-2.5 font-mono">{st.accessPin || "—"}</td>
                     <td className="p-2.5 flex gap-1.5">
                       <button
                         type="button"
@@ -547,7 +546,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               {questions.map((q) => (
                 <div key={q.id} className="p-3 flex items-center justify-between gap-3 text-xs">
                   <div>
-                    <span className="font-bold text-[#1d4ed8]">[{q.subject} Ã¢â‚¬Â¢ {q.topic}]</span>{" "}
+                    <span className="font-bold text-[#1d4ed8]">[{q.subject} • {q.topic}]</span>{" "}
                     <span className="font-semibold text-slate-900">{q.question}</span>{" "}
                     <span className="text-emerald-700 font-bold">(Ans: {q.correctAnswer})</span>
                   </div>
